@@ -3,39 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mutaba'ah Yaumiyyah & Birrul Walidain</title>
+  <title>Mutaba'ah Yaumiyyah &amp; Birrul Walidain</title>
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
-    :root { --primary: #0f766e; --primary-hover: #0d9488; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; --border: #cbd5e1; }
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #0f172a;
+      --primary: #14b8a6;
+      --primary-hover: #0d9488;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --hover: #1e3a4c;
+    }
     * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 640px; margin: 0 auto; background: var(--card); border-radius: 16px; padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
-    .header { text-align: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 16px; margin-bottom: 20px; }
-    .header h1 { margin: 0 0 6px; font-size: 1.35rem; color: var(--primary); }
-    .header p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-    .section-title { font-size: 1rem; font-weight: 700; color: var(--primary); margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid var(--primary); }
-    .field { margin-bottom: 16px; }
-    label.q-label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; }
-    .req { color: #dc2626; }
-    input[type="text"], input[type="time"], select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: #fff;
+    .container {
+      max-width: 640px; margin: 0 auto; background: var(--card);
+      border-radius: 16px; padding: 24px; border: 1px solid var(--border);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
     }
-    select:disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+    .header { text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 20px; }
+    .header img.logo { max-height: 76px; width: auto; margin-bottom: 10px; border-radius: 10px; background: #fff; padding: 4px; }
+    .header h1 { margin: 0 0 6px; font-size: 1.3rem; color: var(--primary); letter-spacing: 0.2px; }
+    .header p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .section-title {
+      font-size: 0.95rem; font-weight: 700; color: var(--primary);
+      margin: 24px 0 12px; padding-left: 10px; border-left: 3px solid var(--primary);
+      text-transform: uppercase; letter-spacing: 0.6px;
+    }
+    .field { margin-bottom: 16px; }
+    label.q-label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; color: var(--text); }
+    .req { color: #f87171; }
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.95rem; background: var(--surface); color: var(--text); outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+    select:disabled { background: #162032; color: #64748b; cursor: not-allowed; }
     textarea { resize: vertical; min-height: 80px; }
+    input[type="file"] { color: var(--muted); font-size: 0.88rem; }
+    input[type="file"]::file-selector-button {
+      background: #334155; color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 6px; margin-right: 10px; cursor: pointer;
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .time-row { display: flex; align-items: center; gap: 8px; }
+    .time-row select { flex: 1; }
+    .time-sep { font-weight: 700; font-size: 1.1rem; color: var(--muted); }
     .options-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
     .options-list { display: flex; flex-direction: column; gap: 8px; }
-    .opt-item { display: flex; align-items: center; gap: 8px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; cursor: pointer; }
-    .opt-item:hover { border-color: var(--primary); background: #f0fdfa; }
+    .opt-item {
+      display: flex; align-items: center; gap: 8px; background: var(--surface);
+      border: 1px solid var(--border); padding: 9px 12px; border-radius: 8px;
+      font-size: 0.9rem; cursor: pointer; transition: border-color 0.2s, background 0.2s;
+    }
+    .opt-item:hover { border-color: var(--primary); background: var(--hover); }
     .opt-item input { margin: 0; width: 16px; height: 16px; accent-color: var(--primary); }
-    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 4px; display: block; }
+    .conditional-box {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 8px;
+      background: #162032; border: 1px dashed var(--border);
+    }
+    .sub-label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+    .hint { font-size: 0.78rem; color: var(--muted); margin-top: 5px; display: block; }
     .btn-submit {
-      width: 100%; padding: 14px; background: var(--primary); color: #fff; border: none; border-radius: 10px;
+      width: 100%; padding: 14px; background: var(--primary); color: #042f2e; border: none; border-radius: 10px;
       font-size: 1rem; font-weight: 700; cursor: pointer; margin-top: 20px; transition: background 0.2s;
     }
-    .btn-submit:hover { background: var(--primary-hover); }
-    .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-submit:hover { background: var(--primary-hover); color: #fff; }
+    .btn-submit:disabled { background: #475569; color: #94a3b8; cursor: not-allowed; }
     .alert { display: none; padding: 14px; border-radius: 10px; margin-top: 16px; font-size: 0.92rem; text-align: center; font-weight: 600; }
-    .alert-ok { background: #dcfce7; color: #166534; }
-    .alert-err { background: #fee2e2; color: #991b1b; }
+    .alert-ok { background: #064e3b; color: #6ee7b7; border: 1px solid #047857; }
+    .alert-err { background: #7f1d1d; color: #fca5a5; border: 1px solid #991b1b; }
     .preview-img { max-width: 100%; max-height: 200px; border-radius: 8px; margin-top: 10px; display: none; border: 1px solid var(--border); }
   </style>
 </head>
@@ -43,6 +86,7 @@
 
 <div class="container">
   <div class="header">
+    <img src="logo.png" alt="Logo Sekolah" class="logo">
     <h1>Mutaba'ah Yaumiyyah &amp; Birrul Walidain</h1>
     <p>Laporan harian ibadah &amp; adab siswa (diisi setiap ba'da Isya')</p>
   </div>
@@ -70,8 +114,16 @@
     <div class="section-title">Sholat Wajib</div>
     <div class="field">
       <label class="q-label">Sholat Shubuh (Jam Pelaksanaan) <span class="req">*</span></label>
-      <input type="time" id="shubuh" required>
-      <span class="hint">Contoh: 04:30</span>
+      <div class="time-row">
+        <select id="shubuhJam" required>
+          <option value="">Jam</option>
+        </select>
+        <span class="time-sep">:</span>
+        <select id="shubuhMenit" required>
+          <option value="">Menit</option>
+        </select>
+      </div>
+      <span class="hint">Contoh: 04 : 30</span>
     </div>
 
     <div id="sholatWajibContainer"></div>
@@ -92,6 +144,40 @@
     <!-- AMALAN HARIAN -->
     <div class="section-title">Amalan Harian</div>
     <div id="amalanContainer"></div>
+
+    <!-- HADITS & DOA HARIAN (KONDISIONAL ANGKA) -->
+    <div class="field">
+      <label class="q-label">Hadits dan Doa Harian <span class="req">*</span></label>
+      <div class="options-grid">
+        <label class="opt-item"><input type="radio" name="hadits" value="Iya" required onchange="toggleHaditsDetail(true)"> Iya</label>
+        <label class="opt-item"><input type="radio" name="hadits" value="Tidak" onchange="toggleHaditsDetail(false)"> Tidak</label>
+      </div>
+      <div id="haditsDetailBox" class="conditional-box">
+        <div class="row-2">
+          <div>
+            <label class="sub-label">Jumlah Hadits</label>
+            <input type="number" id="jmlHadits" min="0" placeholder="Contoh: 5">
+          </div>
+          <div>
+            <label class="sub-label">Jumlah Doa</label>
+            <input type="number" id="jmlDoa" min="0" placeholder="Contoh: 4">
+          </div>
+        </div>
+        <span class="hint">Isi angkanya saja (tulis 0 jika salah satu tidak dimuroja'ah).</span>
+      </div>
+    </div>
+
+    <!-- ADAB & SALAM (OTOMATIS DIGABUNG KE BIRRUL WALIDAIN) -->
+    <div class="section-title">Adab &amp; Salam</div>
+    <div class="field">
+      <label class="q-label">Mengucapkan salam, berpamitan, izin bermain, dan berkata sopan</label>
+      <div class="options-list">
+        <label class="opt-item"><input type="checkbox" name="adab" value="Salam &amp; Pamit Berangkat"> Salam dan Berpamitan Sebelum Berangkat Sekolah</label>
+        <label class="opt-item"><input type="checkbox" name="adab" value="Salam Pulang Sekolah"> Salam Sepulang Sekolah</label>
+        <label class="opt-item"><input type="checkbox" name="adab" value="Izin Bermain"> Izin Jika Ingin Bermain</label>
+        <label class="opt-item"><input type="checkbox" name="adab" value="Berkata Sopan"> Berkata Sopan</label>
+      </div>
+    </div>
 
     <!-- BIRRUL WALIDAIN -->
     <div class="section-title">Birrul Walidain</div>
@@ -147,7 +233,6 @@
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_J6Ba1po3qkqSyej8d5c_P12bec2eWc9_bQ4GuVLIQSIS3bPSbfPiFMG5v67wmJZvZg/exec';
 
-  // Data Master Siswa (sesuai tab Master Siswa di Spreadsheet)
   const daftarSiswa = {
     'Kelas 10': [
       'AFSHAN ANJA BUANA',
@@ -200,29 +285,46 @@
       siswa.map(n => `<option value="${n}">${n}</option>`).join('');
   }
 
-  // Render Sholat Dzuhur - Isya
+  // Dropdown Jam & Menit Sholat Shubuh (03:00 - 07:55)
+  const jamSelect = document.getElementById('shubuhJam');
+  for (let h = 3; h <= 7; h++) {
+    const val = String(h).padStart(2, '0');
+    jamSelect.innerHTML += `<option value="${val}">${val}</option>`;
+  }
+  const menitSelect = document.getElementById('shubuhMenit');
+  for (let m = 0; m < 60; m += 5) {
+    const val = String(m).padStart(2, '0');
+    menitSelect.innerHTML += `<option value="${val}">${val}</option>`;
+  }
+
+  // Sholat Dzuhur - Isya (2 Dropdown Sejajar: Tempat & Waktu)
   const sholatList = ['Dzuhur', 'Ashar', 'Maghrib', 'Isya'];
-  const sholatOps = ['Di Masjid', 'Di Rumah', 'Berhalangan', 'Tidak Sholat / Lupa'];
+  const tempatOps = ['Di Masjid', 'Di Rumah', 'Berhalangan', 'Tidak Sholat / Lupa'];
+  const waktuOps = ['Di Awal Waktu', 'Tepat Waktu', 'Terlambat', '-'];
   const sholatContainer = document.getElementById('sholatWajibContainer');
+
   sholatList.forEach(s => {
     const id = s.toLowerCase();
     sholatContainer.innerHTML += `
       <div class="field">
         <label class="q-label">Sholat ${s} <span class="req">*</span></label>
-        <div class="options-grid">
-          ${sholatOps.map((opt, idx) => `
-            <label class="opt-item">
-              <input type="radio" name="${id}" value="${opt}" ${idx === 0 ? 'required' : ''}> ${opt}
-            </label>`).join('')}
+        <div class="row-2">
+          <select id="${id}_tempat" required>
+            <option value="">-- Tempat --</option>
+            ${tempatOps.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+          </select>
+          <select id="${id}_waktu" required>
+            <option value="">-- Waktu --</option>
+            ${waktuOps.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+          </select>
         </div>
       </div>`;
   });
 
-  // Render Amalan Harian
+  // Amalan Harian (Selain Hadits & Doa)
   const amalanList = [
     { id: 'dzikir', label: 'Dzikir Pagi / Petang' },
     { id: 'murojaah', label: 'Murojaah Tahfizh' },
-    { id: 'hadits', label: 'Hadits dan Doa Harian' },
     { id: 'infak', label: 'Berinfak' },
     { id: 'tilawah', label: "Tilawah Al-Qur'an / Baca Iqro' di Rumah" }
   ];
@@ -237,6 +339,20 @@
         </div>
       </div>`;
   });
+
+  // Tampilkan / Sembunyikan Kotak Jumlah Hadits & Doa
+  function toggleHaditsDetail(tampil) {
+    const box = document.getElementById('haditsDetailBox');
+    const jmlHadits = document.getElementById('jmlHadits');
+    const jmlDoa = document.getElementById('jmlDoa');
+    box.style.display = tampil ? 'block' : 'none';
+    jmlHadits.required = tampil;
+    jmlDoa.required = tampil;
+    if (!tampil) {
+      jmlHadits.value = '';
+      jmlDoa.value = '';
+    }
+  }
 
   // Kompresi Foto di Browser
   let compressedBase64 = '';
@@ -280,12 +396,31 @@
     return Array.from(document.querySelectorAll(`input[name="${name}"]:checked`)).map(el => el.value).join(', ');
   }
 
+  function gabungSholat(id) {
+    const t = document.getElementById(`${id}_tempat`).value;
+    const w = document.getElementById(`${id}_waktu`).value;
+    return w === '-' ? t : `${t} - ${w}`;
+  }
+
   document.getElementById('mutabaahForm').addEventListener('submit', function(e) {
     e.preventDefault();
     const birrul = getCheckedValues('birrul');
+    const adab = getCheckedValues('adab');
     const pr = getCheckedValues('pr');
     if (!birrul) return showAlert('Pilih minimal 1 kegiatan Birrul Walidain.', false);
     if (!pr) return showAlert('Pilih minimal 1 Pekerjaan Rumah.', false);
+
+    // Format Hadits & Doa
+    const haditsVal = document.querySelector('input[name="hadits"]:checked').value;
+    let haditsText = haditsVal;
+    if (haditsVal === 'Iya') {
+      const h = document.getElementById('jmlHadits').value || '0';
+      const d = document.getElementById('jmlDoa').value || '0';
+      haditsText = `Iya (Hadits: ${h}, Doa: ${d})`;
+    }
+
+    // Gabung Adab & Salam ke kolom Birrul Walidain
+    const birrulGabung = adab ? `${birrul} | Adab: ${adab}` : birrul;
 
     const btn = document.getElementById('btnSubmit');
     btn.disabled = true;
@@ -294,18 +429,18 @@
     const payload = {
       kelas: document.getElementById('kelas').value,
       nama: document.getElementById('nama').value,
-      shubuh: document.getElementById('shubuh').value,
-      dzuhur: document.querySelector('input[name="dzuhur"]:checked').value,
-      ashar: document.querySelector('input[name="ashar"]:checked').value,
-      maghrib: document.querySelector('input[name="maghrib"]:checked').value,
-      isya: document.querySelector('input[name="isya"]:checked').value,
+      shubuh: document.getElementById('shubuhJam').value + ':' + document.getElementById('shubuhMenit').value,
+      dzuhur: gabungSholat('dzuhur'),
+      ashar: gabungSholat('ashar'),
+      maghrib: gabungSholat('maghrib'),
+      isya: gabungSholat('isya'),
       sunnah: getCheckedValues('sunnah') || '-',
       dzikir: document.querySelector('input[name="dzikir"]:checked').value,
       murojaah: document.querySelector('input[name="murojaah"]:checked').value,
-      hadits: document.querySelector('input[name="hadits"]:checked').value,
+      hadits: haditsText,
       infak: document.querySelector('input[name="infak"]:checked').value,
       tilawah: document.querySelector('input[name="tilawah"]:checked').value,
-      birrul: birrul,
+      birrul: birrulGabung,
       pr: pr,
       catatan: document.getElementById('catatan').value.trim() || '-',
       fotoBase64: compressedBase64,
@@ -322,6 +457,7 @@
         showAlert('Alhamdulillah, laporan berhasil dikirim!', true);
         document.getElementById('mutabaahForm').reset();
         updateDaftarNama();
+        toggleHaditsDetail(false);
         document.getElementById('preview').style.display = 'none';
         compressedBase64 = '';
         fotoFileName = '';
