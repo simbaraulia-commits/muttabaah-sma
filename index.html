@@ -28,6 +28,11 @@
     .header img.logo { max-height: 76px; width: auto; margin-bottom: 10px; border-radius: 10px; background: #fff; padding: 4px; }
     .header h1 { margin: 0 0 6px; font-size: 1.3rem; color: var(--primary); letter-spacing: 0.2px; }
     .header p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .admin-badge {
+      display: none; text-align: center; background: #1e3a4c; color: #5eead4;
+      border: 1px solid var(--primary); padding: 6px 12px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 16px;
+    }
     .section-title {
       font-size: 0.95rem; font-weight: 700; color: var(--primary);
       margin: 24px 0 12px; padding-left: 10px; border-left: 3px solid var(--primary);
@@ -36,12 +41,12 @@
     .field { margin-bottom: 16px; }
     label.q-label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 8px; color: var(--text); }
     .req { color: #f87171; }
-    input[type="text"], input[type="number"], select, textarea {
+    input[type="text"], input[type="number"], input[type="password"], select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
       font-size: 0.95rem; background: var(--surface); color: var(--text); outline: none;
       transition: border-color 0.2s;
     }
-    input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+    input[type="text"]:focus, input[type="number"]:focus, input[type="password"]:focus, select:focus, textarea:focus {
       border-color: var(--primary);
     }
     select:disabled { background: #162032; color: #64748b; cursor: not-allowed; }
@@ -80,6 +85,28 @@
     .alert-ok { background: #064e3b; color: #6ee7b7; border: 1px solid #047857; }
     .alert-err { background: #7f1d1d; color: #fca5a5; border: 1px solid #991b1b; }
     .preview-img { max-width: 100%; max-height: 200px; border-radius: 8px; margin-top: 10px; display: none; border: 1px solid var(--border); }
+    .closed-notice {
+      display: none; text-align: center; padding: 36px 16px;
+      background: #162032; border: 1px dashed #f59e0b; border-radius: 12px; margin-top: 8px;
+    }
+    .closed-notice h2 { color: #f59e0b; margin: 0 0 10px; font-size: 1.2rem; }
+    .closed-notice p { color: #cbd5e1; margin: 0; font-size: 0.92rem; line-height: 1.6; }
+    .admin-link {
+      display: inline-block; margin-top: 22px; font-size: 0.78rem; color: #64748b;
+      text-decoration: underline; cursor: pointer; background: none; border: none;
+    }
+    .admin-link:hover { color: var(--primary); }
+    .footer-admin { text-align: center; margin-top: 12px; }
+    .login-box {
+      display: none; max-width: 340px; margin: 16px auto 0; padding: 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px; text-align: left;
+    }
+    .login-box input { margin-bottom: 10px; }
+    .btn-login {
+      width: 100%; padding: 9px; background: var(--primary); color: #042f2e;
+      border: none; border-radius: 8px; font-weight: 700; cursor: pointer;
+    }
+    .login-err { display: none; color: #f87171; font-size: 0.8rem; margin-top: 8px; text-align: center; }
   </style>
 </head>
 <body>
@@ -91,7 +118,27 @@
     <p>Laporan harian ibadah &amp; adab siswa (diisi setiap ba'da Isya')</p>
   </div>
 
-  <form id="mutabaahForm">
+  <div id="adminBadge" class="admin-badge">Mode Admin Aktif — Akses uji coba di luar jam buka</div>
+
+  <!-- PEMBERITAHUAN TUTUP SEMENTARA (07:00 - ADZAN ISYA' KAB. BEKASI) -->
+  <div id="closedNotice" class="closed-notice">
+    <h2>Formulir Belum Dibuka</h2>
+    <p id="closedText">
+      Pengisian laporan Mutaba'ah ditutup pukul <strong>07:00 WIB</strong> hingga masuk waktu <strong>Isya' Kab. Bekasi</strong>.<br>
+      Memuat jadwal Isya' hari ini...
+    </p>
+    <button type="button" class="admin-link" onclick="toggleLoginBox()">Login Admin</button>
+    <div id="loginBox" class="login-box">
+      <label class="sub-label">Username</label>
+      <input type="text" id="adminUser" placeholder="Username">
+      <label class="sub-label">Password</label>
+      <input type="password" id="adminPass" placeholder="Password">
+      <button type="button" class="btn-login" onclick="cekLoginAdmin()">Masuk</button>
+      <div id="loginErr" class="login-err">Username atau password salah.</div>
+    </div>
+  </div>
+
+  <form id="mutabaahForm" style="display:none;">
     <!-- IDENTITAS -->
     <div class="section-title">Identitas Siswa</div>
     <div class="field">
@@ -232,6 +279,72 @@
 
 <script>
   const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby_J6Ba1po3qkqSyej8d5c_P12bec2eWc9_bQ4GuVLIQSIS3bPSbfPiFMG5v67wmJZvZg/exec';
+
+  // Pengaturan Login Admin (username & password)
+  const ADMIN_USER = 'admin';
+  const ADMIN_PASS = '0432';
+  let isAdminLoggedIn = false;
+
+  function toggleLoginBox() {
+    const box = document.getElementById('loginBox');
+    box.style.display = (box.style.display === 'block') ? 'none' : 'block';
+    document.getElementById('loginErr').style.display = 'none';
+  }
+
+  function cekLoginAdmin() {
+    const u = document.getElementById('adminUser').value.trim();
+    const p = document.getElementById('adminPass').value.trim();
+    if (u === ADMIN_USER && p === ADMIN_PASS) {
+      isAdminLoggedIn = true;
+      document.getElementById('closedNotice').style.display = 'none';
+      document.getElementById('mutabaahForm').style.display = 'block';
+      document.getElementById('adminBadge').style.display = 'block';
+    } else {
+      document.getElementById('loginErr').style.display = 'block';
+    }
+  }
+
+  // Cek jadwal Isya' Kab. Bekasi (kode kota 1204) via API MyQuran Kemenag RI
+  function terapkanStatusJam(isyaStr) {
+    if (isAdminLoggedIn) return;
+    const now = new Date();
+    const menitSekarang = now.getHours() * 60 + now.getMinutes();
+    const menitTutup = 7 * 60; // 07:00 WIB
+
+    const [jamIsya, menitIsya] = isyaStr.split(':').map(Number);
+    const menitBukaIsya = jamIsya * 60 + menitIsya;
+
+    // Tutup mulai pukul 07:00 sampai sebelum waktu Isya'
+    const sedangTutup = (menitSekarang >= menitTutup && menitSekarang < menitBukaIsya);
+
+    document.getElementById('mutabaahForm').style.display = sedangTutup ? 'none' : 'block';
+    document.getElementById('closedNotice').style.display = sedangTutup ? 'block' : 'none';
+    document.getElementById('closedText').innerHTML =
+      `Pengisian laporan Mutaba'ah ditutup pukul <strong>07:00 WIB</strong> hingga masuk waktu <strong>Isya' Kab. Bekasi</strong>.<br>` +
+      `Hari ini formulir dibuka kembali pukul <strong>${isyaStr} WIB</strong>.`;
+  }
+
+  function cekJadwalIsyaBekasi() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    const url = `https://api.myquran.com/v2/sholat/jadwal/1204/${y}/${m}/${d}`;
+
+    fetch(url)
+      .then(res => res.json())
+      .then(res => {
+        const isyaStr = (res && res.data && res.data.jadwal && res.data.jadwal.isya)
+          ? res.data.jadwal.isya
+          : '19:00'; // cadangan jika format berubah
+        terapkanStatusJam(isyaStr);
+      })
+      .catch(() => {
+        // Cadangan otomatis jika internet/API sedang gangguan
+        terapkanStatusJam('19:00');
+      });
+  }
+  cekJadwalIsyaBekasi();
 
   const daftarSiswa = {
     'Kelas 10': [
